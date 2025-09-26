@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Início - Sistema de Cursos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+            <h1 class="display-4">
+                <i class="fas fa-graduation-cap"></i> Sistema de Cursos
+            </h1>
+            <p class="lead">Gerencie seus cursos com múltiplos emails (pessoal e universitário)</p>
+            {% if not session.user_id %}
+            <hr class="my-4">
+            <p>Faça login ou cadastre-se para começar</p>
+            <a class="btn btn-light btn-lg" href="{{ url_for('register') }}" role="button">
+                <i class="fas fa-user-plus"></i> Cadastrar-se
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}" role="button">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle"></i> Funcionalidades</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> Múltiplos emails por usuário</li>
+                    <li><i class="fas fa-check text-success"></i> Email pessoal e universitário</li>
+                    <li><i class="fas fa-check text-success"></i> Notificações em todos os emails</li>
+                    <li><i class="fas fa-check text-success"></i> Gerenciamento de cursos</li>
+                    <li><i class="fas fa-check text-success"></i> Interface intuitiva</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

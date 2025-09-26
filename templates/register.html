@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastro - Sistema de Cursos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-user-plus"></i> Cadastro de Usuário</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="first_name" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="last_name" class="form-label">Sobrenome</label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Nome de Usuário</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    
+                    <hr>
+                    <h5><i class="fas fa-envelope"></i> Emails</h5>
+                    
+                    <div class="mb-3">
+                        <label for="personal_email" class="form-label">Email Pessoal *</label>
+                        <input type="email" class="form-control" id="personal_email" name="personal_email" required>
+                        <div class="form-text">Este será seu email primário</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="university_email" class="form-label">Email Universitário</label>
+                        <input type="email" class="form-control" id="university_email" name="university_email">
+                        <div class="form-text">Opcional - para receber notificações acadêmicas</div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Cadastrar
+                        </button>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-sign-in-alt"></i> Já tenho conta
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

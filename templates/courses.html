@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Cursos - Sistema de Cursos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-book"></i> Cursos Disponíveis</h2>
+        <p class="text-muted">Escolha os cursos que deseja fazer</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    {% for course in courses %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ course.title }}</h5>
+                <p class="card-text">{{ course.description[:100] }}...</p>
+                <p class="text-muted">
+                    <small>
+                        <i class="fas fa-user"></i> {{ course.instructor.first_name }} {{ course.instructor.last_name }}
+                    </small>
+                </p>
+            </div>
+            <div class="card-footer">
+                {% if course.id in user_course_ids %}
+                <span class="badge bg-success">
+                    <i class="fas fa-check"></i> Inscrito
+                </span>
+                {% else %}
+                <a href="{{ url_for('enroll_course', course_id=course.id) }}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Inscrever-se
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if user_course_ids %}
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-bell"></i> Enviar Notificação</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Envie uma notificação para todos os seus emails sobre um curso específico.</p>
+                <form method="POST" action="{{ url_for('send_notification', course_id=1) }}">
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Assunto</label>
+                        <input type="text" class="form-control" id="subject" name="subject" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Mensagem</label>
+                        <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Enviar Notificação
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
